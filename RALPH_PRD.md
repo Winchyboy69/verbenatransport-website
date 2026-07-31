@@ -32,9 +32,11 @@ transportation company based in BC, Canada.
 - [ ] Write all page copy directly into `index.html`:
   - Hero: tagline "Moving the machines that build the world." with a one-sentence
     sub-heading about specialized heavy equipment transport
-  - Services (pick 4 that apply): Oversize Load Transport, Flatbed & Lowboy Hauling,
-    Job Site Equipment Moves, Long-Distance Heavy Haul — write 1-2 sentence
-    descriptions for each
+  - Services (SUPERSEDED 2026-07-30 — see README.md for current positioning):
+    Generators/Light Towers & Skid-Mounted Gear, Single-Machine & Compact Equipment
+    Moves, Same-Day & After-Hours Moves, Ground-Level Roll-Off Loading — write 1-2
+    sentence descriptions for each. Do NOT use the original list here (oversize,
+    flatbed/lowboy, long-distance haul); those services are not offered.
   - About: 2-3 sentences establishing Verbena Transport as a reliable, experienced
     operator trusted by contractors across BC
   - Contact section heading: "Get a Quote" with a short line inviting clients to reach out
@@ -66,9 +68,11 @@ transportation company based in BC, Canada.
   Form sends to sraw@verbenatransport.com (Netlify handles this via form settings).
 
 - [ ] Add to `index.html` `<head>`:
-  - `<title>Verbena Transport Ltd. | Heavy Equipment Transportation BC</title>`
-  - Meta description: "Verbena Transport Ltd. provides specialized heavy equipment
-    and oversize load transportation across BC. Reliable, experienced, fully insured."
+  - (SUPERSEDED 2026-07-30 — current title/description live in `index.html`; see README.md)
+  - `<title>Verbena Transport Ltd. | Compact Equipment & Generator Transport — Southwest BC</title>`
+  - Meta description: "Hydraulic roll-off deck transport across Southwest BC.
+    Generators, light towers, and compact equipment loaded at ground level.
+    Same-day available, NSC certified, fully insured."
   - Viewport meta tag
   - Open Graph tags (title, description, image using photo1.jpg)
 

@@ -1,6 +1,12 @@
 # Verbena Transport Ltd. — Company Website
 
-Marketing site for [Verbena Transport Ltd.](https://verbenatransport.com), a heavy equipment and oversize load transportation company based in British Columbia, Canada.
+Marketing site for [Verbena Transport Ltd.](https://verbenatransport.com), a specialized equipment transport company based in British Columbia, Canada.
+
+**Positioning (updated 2026-07-30):** Verbena runs a **hydraulic roll-off deck** and specializes in generators, light towers, skid-mounted gear, and compact machines — loads that larger heavy haulers turn down. Ground-level loading, no ramps or crane required.
+
+- **Legal payload ceiling: 3,600 kg (7,900 lb)** under NSC GVW restrictions. Advertise this figure. The deck's 10,000 lb *lift* capacity is not a haul capacity and must not appear on the site.
+- **Service area:** Metro Vancouver, Fraser Valley, Sea-to-Sky, Southern Interior.
+- **Do not reintroduce:** oversize/overweight loads, flatbed or lowboy hauling, long-distance heavy haul, route planning, pilot cars. Verbena does not offer these.
 
 **Live site:** https://verbenatransport.com
 
@@ -55,4 +61,4 @@ The quote form uses **Netlify Forms** (form name: `contact`). Requirements for i
 
 ## Content guidelines
 
-Only claim credentials the company actually holds and can document (e.g., NSC certification, insurance, oversize permits). No invented testimonials, stats, or service claims.
+Only claim credentials the company actually holds and can document (e.g., NSC certification, insurance). No invented testimonials, stats, or service claims. Do not claim oversize permits, flatbed/lowboy capability, or long-haul service — Verbena does not offer them.
