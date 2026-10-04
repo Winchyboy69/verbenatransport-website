@@ -62,3 +62,15 @@ The quote form uses **Netlify Forms** (form name: `contact`). Requirements for i
 ## Content guidelines
 
 Only claim credentials the company actually holds and can document (e.g., NSC certification, insurance). No invented testimonials, stats, or service claims. Do not claim oversize permits, flatbed/lowboy capability, or long-haul service — Verbena does not offer them.
+
+## Lead alerts (Telegram)
+
+`netlify/functions/submission-created.mjs` runs automatically after every Netlify Forms submission
+and pushes the lead to Telegram, with a rough weight check against the 3,600 kg payload. It needs two
+environment variables set in the Netlify UI (Site configuration → Environment variables) - **never
+commit them, this repo is public**:
+
+- `TELEGRAM_BOT_TOKEN` - the bot's HTTP API token
+- `TELEGRAM_CHAT_ID` - the numeric chat id to notify
+
+If alerts stop arriving, check the function's log in Netlify (Logs → Functions → submission-created).
