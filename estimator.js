@@ -2,11 +2,11 @@
 //
 // ┌──────────────────────────────────────────────────────────────────┐
 // │ EDIT RATES HERE. All prices in CAD, before tax.                  │
-// │ The values below are PLACEHOLDERS. Set real ones before going   │
-// │ live: the site must not advertise prices Verbena doesn't charge.│
+// │ Rates set 2026-11 from local market pricing. Region-to-region    │
+// │ hours are still rough guesses; confirm against real jobs.        │
 // └──────────────────────────────────────────────────────────────────┘
 var ESTIMATOR_CONFIG = {
-  hourlyRate: 150,      // $/hr, truck + operator
+  hourlyRate: 129,      // $/hr, truck + operator
   minimumHours: 2,      // billed minimum per job
   rangeSpread: 0.15,    // show the estimate as ±15%
   maxPayloadKg: 3600,   // legal payload ceiling (see README); do not raise
@@ -36,8 +36,8 @@ var ESTIMATOR_CONFIG = {
   // Surcharge on labour for timing. 0 = no surcharge.
   timing: [
     { id: 'standard', label: 'Scheduled, weekday business hours', surcharge: 0 },
-    { id: 'sameday',  label: 'Same-day',                          surcharge: 0.25 },
-    { id: 'after',    label: 'Evening / weekend',                 surcharge: 0.5 }
+    { id: 'sameday',  label: 'Same-day',                          surcharge: 0.15 },
+    { id: 'after',    label: 'Evening / weekend',                 surcharge: 0.25 }
   ]
 };
 
