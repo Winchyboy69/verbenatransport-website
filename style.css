@@ -882,6 +882,199 @@ form {
   }
 }
 
+/* ── Service area & estimator ── */
+.section-alt {
+  background: var(--white);
+  border-top: 1px solid var(--line);
+}
+
+.estimate-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.area-panel h3,
+.est-label {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 1rem;
+}
+
+.area-list {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1.4rem;
+}
+
+.area-list li {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  background: var(--paper);
+  color: var(--navy);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.area-list li.active {
+  border-left-color: var(--orange);
+  background: rgba(249, 115, 22, 0.07);
+}
+
+.area-note {
+  font-size: 0.93rem;
+  margin-bottom: 0.6rem;
+}
+
+.area-note a {
+  color: var(--orange-deep);
+  font-weight: 600;
+}
+
+.estimator {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.est-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+
+.est-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.est-wide {
+  grid-column: 1 / -1;
+}
+
+.est-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.est-hint {
+  font-weight: 400;
+  color: var(--grey);
+}
+
+.est-field select,
+.est-field input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.97rem;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid #D4D0C8;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.est-field select:focus,
+.est-field input:focus {
+  border-color: var(--orange);
+}
+
+.est-result {
+  margin-top: 1.6rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--orange);
+  border-radius: 12px;
+  padding: 1.3rem 1.4rem;
+}
+
+.est-label {
+  margin-bottom: 0.2rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--grey);
+}
+
+.est-total {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.15;
+  margin-bottom: 0.8rem;
+}
+
+.est-breakdown {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 1rem;
+  font-size: 0.93rem;
+}
+
+.est-breakdown dd {
+  text-align: right;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.est-breakdown dt:last-of-type,
+.est-breakdown dd:last-of-type {
+  border-top: 1px solid var(--line);
+  padding-top: 0.4rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.est-warn {
+  margin-top: 0.8rem;
+  color: #B4440B;
+  font-weight: 600;
+  font-size: 0.93rem;
+}
+
+.est-fine {
+  margin-top: 0.8rem;
+  font-size: 0.8rem;
+  color: var(--grey);
+}
+
+.est-cta {
+  width: 100%;
+  margin-top: 1.4rem;
+  text-align: center;
+}
+
+.est-cta:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.form-group input[type="date"] {
+  color-scheme: dark;
+}
+
+.form-estimate {
+  background: rgba(249, 115, 22, 0.14);
+  border: 1px solid rgba(249, 115, 22, 0.6);
+  border-radius: 10px;
+  padding: 0.85rem 1.05rem;
+  color: var(--white);
+  font-size: 0.92rem;
+}
+
 /* ── Responsive ── */
 @media (max-width: 1020px) {
   .header-phone span { display: none; }
@@ -902,7 +1095,8 @@ form {
     margin-bottom: 1.5rem;
   }
 
-  .contact-inner {
+  .contact-inner,
+  .estimate-inner {
     grid-template-columns: 1fr;
   }
 
@@ -986,7 +1180,8 @@ form {
     text-align: center;
   }
 
-  .form-row {
+  .form-row,
+  .est-grid {
     grid-template-columns: 1fr;
   }
 

@@ -19,6 +19,7 @@ Plain HTML, CSS, and vanilla JavaScript — no frameworks, no build step. Hosted
 | `index.html` | Single-page site: hero, services, how-it-works, about, quote form |
 | `style.css` | All styling (Space Grotesk / Inter type, orange `#F97316` + navy `#1E3A5F` palette) |
 | `main.js` | Header scroll state, mobile menu, scroll-reveal animations, form submit |
+| `estimator.js` | Service-area + hourly-rate estimator. **Rates, minimum hours, surcharges and region-to-region hours are set in `ESTIMATOR_CONFIG` at the top of this file.** |
 | `favicon.svg` | SVG petal logo mark |
 | `assets/` | Logo and web-optimized photos (EXIF stripped, multiple sizes for `srcset`) |
 | `robots.txt` / `sitemap.xml` | Search engine crawling config |
@@ -51,6 +52,7 @@ The quote form uses **Netlify Forms** (form name: `contact`). Requirements for i
 
 - The `<form>` must keep `data-netlify="true"` and the hidden `form-name` input.
 - The AJAX submit in `main.js` must POST **URL-encoded** data (Netlify rejects multipart).
+- The estimator's "Request a quote with this estimate" button fills the form's `weight`, `pickup`, `dropoff` and hidden `estimate` fields. If you add or rename form fields, keep them as static HTML in `index.html` so Netlify detects them at deploy.
 - Submission notifications (email to sraw@verbenatransport.com) are configured in the Netlify dashboard under **Forms → Form notifications**, not in this repo.
 
 ## Domain / DNS

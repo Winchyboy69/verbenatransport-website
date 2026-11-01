@@ -64,6 +64,7 @@
         <li><a href="#services">Services</a></li>
         <li><a href="#process">How It Works</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="#estimate">Estimate</a></li>
         <li><a class="nav-cta" href="#contact">Get a Quote</a></li>
       </ul>
     </nav>
@@ -238,11 +239,72 @@
       </div>
     </section>
 
+    <!-- ── ESTIMATE ── -->
+    <!-- Rates, region-to-region hours and surcharges are set in estimator.js -->
+    <section id="estimate" class="section section-alt">
+      <div class="section-head split reveal">
+        <div>
+          <p class="eyebrow">04 — Service Area &amp; Estimate</p>
+          <h2>Where we run, and<br />what it'll cost.</h2>
+        </div>
+        <p class="section-intro">Pick your pickup and drop-off regions for a ballpark based on our hourly rate. It's an estimate, not a quote. We confirm the final price once we know the load.</p>
+      </div>
+
+      <div class="estimate-inner">
+        <div class="area-panel reveal">
+          <h3>Service area</h3>
+          <ul class="area-list" id="area-list">
+            <li data-region="metro"><strong>Metro Vancouver</strong></li>
+            <li data-region="fraser"><strong>Fraser Valley</strong></li>
+            <li data-region="seatosky"><strong>Sea-to-Sky Corridor</strong></li>
+            <li data-region="interior"><strong>Southern Interior</strong></li>
+          </ul>
+          <p class="area-note">Outside these areas? Call <a href="tel:7788916237">778-891-6237</a> and we'll tell you if we can make it work.</p>
+          <p class="area-note">Deck payload limit: <strong>3,600&nbsp;kg (7,900&nbsp;lb)</strong>.</p>
+        </div>
+
+        <form class="estimator reveal" id="estimator" novalidate>
+          <div class="est-grid">
+            <div class="est-field">
+              <label for="est-from">Pickup region</label>
+              <select id="est-from"></select>
+            </div>
+            <div class="est-field">
+              <label for="est-to">Drop-off region</label>
+              <select id="est-to"></select>
+            </div>
+            <div class="est-field">
+              <label for="est-timing">When</label>
+              <select id="est-timing"></select>
+            </div>
+            <div class="est-field">
+              <label for="est-weight">Approx. weight (kg)</label>
+              <input id="est-weight" type="number" min="0" step="50" inputmode="numeric" placeholder="e.g. 2500" />
+            </div>
+            <div class="est-field est-wide">
+              <label for="est-hours">Hours on the clock <span class="est-hint">(pre-filled from your regions; adjust if you know better)</span></label>
+              <input id="est-hours" type="number" min="0.5" step="0.5" inputmode="decimal" />
+            </div>
+          </div>
+
+          <div class="est-result" aria-live="polite">
+            <p class="est-label">Estimated cost</p>
+            <p class="est-total" id="est-total">—</p>
+            <dl class="est-breakdown" id="est-breakdown"></dl>
+            <p class="est-warn" id="est-warn" hidden></p>
+            <p class="est-fine">Estimate only, before tax. Actual time on the job, site access, and load details can change the final price.</p>
+          </div>
+
+          <button type="button" class="btn btn-primary est-cta" id="est-use">Request a quote with this estimate</button>
+        </form>
+      </div>
+    </section>
+
     <!-- ── CONTACT ── -->
     <section id="contact" class="section section-dark contact">
       <div class="section-head split reveal">
         <div>
-          <p class="eyebrow">04 — Request a Quote</p>
+          <p class="eyebrow">05 — Request a Quote</p>
           <h2>Got a machine to move?</h2>
         </div>
         <p class="section-intro">Send us the details and we'll get back to you with availability and pricing — usually within one business day.</p>
@@ -298,9 +360,39 @@
               </div>
             </div>
 
+            <div class="form-row">
+              <div class="form-group">
+                <label for="equipment">Equipment</label>
+                <input type="text" id="equipment" name="equipment" placeholder="e.g. 20 kW towable generator" />
+              </div>
+              <div class="form-group">
+                <label for="weight">Approx. weight (kg)</label>
+                <input type="number" id="weight" name="weight" min="0" step="50" inputmode="numeric" placeholder="Up to 3,600 kg" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pickup">Pickup location</label>
+                <input type="text" id="pickup" name="pickup" placeholder="Address or city" />
+              </div>
+              <div class="form-group">
+                <label for="dropoff">Drop-off location</label>
+                <input type="text" id="dropoff" name="dropoff" placeholder="Address or city" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="move-date">Preferred date</label>
+              <input type="date" id="move-date" name="move-date" />
+            </div>
+
+            <input type="hidden" id="estimate-summary" name="estimate" value="" />
+            <div class="form-estimate" id="form-estimate" hidden></div>
+
             <div class="form-group">
               <label for="message">Message <span aria-hidden="true">*</span></label>
-              <textarea id="message" name="message" placeholder="What's the machine or equipment, roughly how heavy, pickup and drop-off locations, and when you need it moved..." required></textarea>
+              <textarea id="message" name="message" placeholder="Anything else we should know: site access, timing, whether the machine runs..." required></textarea>
             </div>
 
             <div class="form-submit">
@@ -323,6 +415,7 @@
         <a href="#services">Services</a>
         <a href="#process">How It Works</a>
         <a href="#about">About</a>
+        <a href="#estimate">Estimate</a>
         <a href="#contact">Get a Quote</a>
       </nav>
       <div class="footer-contact">
@@ -334,6 +427,7 @@
     <p class="footer-copy">&copy; <span id="year">2026</span> Verbena Transport Ltd. All rights reserved.</p>
   </footer>
 
+  <script src="estimator.js" defer></script>
   <script src="main.js" defer></script>
 </body>
 </html>
