@@ -1,0 +1,29 @@
+# Netlify config. No build step: the repo root is published as-is.
+
+# The default *.netlify.app address serves a full duplicate of the site.
+# Send it (and any path on it) to the real domain so search engines see one site.
+[[redirects]]
+  from = "https://verbenatransportltd.netlify.app/*"
+  to = "https://verbenatransport.com/:splat"
+  status = 301
+  force = true
+
+# Photos and logos rarely change: let browsers keep them for 30 days.
+# If you replace an image, give it a new filename so visitors get the new one.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+# Light security headers (also a small trust signal in site audits).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"

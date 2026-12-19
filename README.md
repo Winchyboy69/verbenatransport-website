@@ -1,6 +1,6 @@
 # Verbena Transport Ltd. — Company Website
 
-Marketing site for [Verbena Transport Ltd.](https://verbenatransport.com), a specialized equipment transport company based in British Columbia, Canada.
+Marketing site for [Verbena Transport Ltd.](https://verbenatransport.com), a specialized equipment transport company based in Metro Vancouver, British Columbia.
 
 **Positioning (updated 2026-07-30):** Verbena runs a **hydraulic roll-off deck** and specializes in generators, light towers, skid-mounted gear, and compact machines — loads that larger heavy haulers turn down. Ground-level loading, no ramps or crane required.
 
@@ -16,11 +16,17 @@ Plain HTML, CSS, and vanilla JavaScript — no frameworks, no build step. Hosted
 
 | File | Purpose |
 |---|---|
-| `index.html` | Single-page site: hero, services, how-it-works, about, quote form |
+| `index.html` | Home: hero, services, how-it-works, about, what-we-move & where, FAQ, quote form |
+| `generator-light-tower-transport/` | Service page (generators, light towers, skid-mounted gear) |
+| `mini-excavator-skid-steer-transport/` | Service page (single compact machines) |
+| `same-day-equipment-transport/` | Service page (urgent / after-hours) |
+| `service-areas/` | Regions and municipalities served |
+| `404.html` | Custom not-found page (served automatically by Netlify) |
+| `netlify.toml` | Redirects `*.netlify.app` to the real domain; cache + security headers |
 | `style.css` | All styling (Space Grotesk / Inter type, orange `#F97316` + navy `#1E3A5F` palette) |
 | `main.js` | Header scroll state, mobile menu, scroll-reveal animations, form submit |
-| `favicon.svg` | SVG petal logo mark |
-| `assets/` | Logo and web-optimized photos (EXIF stripped, multiple sizes for `srcset`) |
+| `favicon.png` / `apple-touch-icon.png` | Petal logo mark |
+| `assets/` | Logo and photos. Each photo exists as `.avif`, `.webp` and `.jpg` in two widths, served via `<picture>` |
 | `robots.txt` / `sitemap.xml` | Search engine crawling config |
 | `RALPH_PRD.md` | Original build spec (historical) |
 
@@ -28,7 +34,7 @@ Plain HTML, CSS, and vanilla JavaScript — no frameworks, no build step. Hosted
 
 Every push to `main` deploys to production automatically — there is no staging site. To make changes:
 
-1. Edit the files (all copy lives directly in `index.html`).
+1. Edit the files. Copy lives directly in each page’s HTML. The header, footer and `<head>` are repeated in every page, so a change to the nav, footer, phone number or email must be made in **all six** HTML files.
 2. Preview locally (see below) before pushing.
 3. Commit and push to `main`; Netlify deploys in under a minute.
 
@@ -43,7 +49,7 @@ python -m http.server 8000
 
 ### Adding photos
 
-Don't commit photos straight off a phone — resize to ~1920px wide max and strip EXIF metadata first (location/device data would otherwise be published). Provide a smaller variant too and wire both into `srcset` like the existing images.
+Don't commit photos straight off a phone — resize to ~1920px wide max and strip EXIF metadata first (location/device data would otherwise be published). Provide a smaller variant too, make `.webp` and `.avif` copies (e.g. with ffmpeg), and wire them into a `<picture>` element like the existing images. Use a **new filename** when replacing an image: `/assets/*` is cached by browsers for 30 days.
 
 ## Contact form
 
@@ -74,3 +80,10 @@ commit them, this repo is public**:
 - `TELEGRAM_CHAT_ID` - the numeric chat id to notify
 
 If alerts stop arriving, check the function's log in Netlify (Logs → Functions → submission-created).
+
+## SEO notes (December 2026)
+
+- **Positioning keywords:** generator / light tower transport, mini excavator / skid steer transport, same-day equipment transport, each with Metro Vancouver / Vancouver as the location. The business is described as *based in Metro Vancouver*; no street address is published.
+- **Structured data:** every page carries JSON-LD (`LocalBusiness`, `Service`, `BreadcrumbList`, `FAQPage`). The FAQ markup is written from the same text as the visible FAQ: if you edit a question or answer, edit it in **both** the `<details>` block and the JSON-LD on that page.
+- **Keep the Google Business Profile consistent** with the site: same name, phone, website and service areas.
+- **Adding a page:** add it to `sitemap.xml`, link it from the footer of every page, and give it a unique `<title>`, meta description, canonical URL and H1.
