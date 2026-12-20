@@ -22,8 +22,11 @@
   --line-dark: rgba(255, 255, 255, 0.12);
   --radius: 14px;
   --gutter: clamp(1.25rem, 5vw, 5rem);
-  --font-display: 'Space Grotesk', 'Inter', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  /* Apple-style system stack: iPhone/Mac render San Francisco (Apple's own font,
+     not licensable for the web, so we ask the device for it); everyone else gets
+     Inter, the closest free match, loaded from Google Fonts. */
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 html {
@@ -560,6 +563,7 @@ textarea:focus-visible {
 
 .about-media img {
   width: 100%;
+  height: auto; /* without this the height="900" attribute wins and the photo gets cropped tall */
   border-radius: var(--radius);
   aspect-ratio: 4 / 3;
   object-fit: cover;
@@ -1573,4 +1577,44 @@ form {
   .area-grid .area-card:first-child {
     grid-column: 1 / -1;
   }
+}
+
+/* ── Apple-style type tuning ──
+   SF and Inter read best as semibold headlines with tight tracking,
+   and quieter, less widely tracked eyebrow labels. */
+.hero h1,
+.page-hero h1,
+.section-head h2,
+.about-text h2,
+.prose h2,
+.cta-band h2 {
+  font-weight: 600;
+  letter-spacing: -0.028em;
+}
+
+.service-card h3,
+.process-step h3,
+.area-card h3,
+.equip-grid h3,
+.equip-subhead,
+.faq-item summary,
+.prose h3 {
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+.eyebrow,
+.hero-strip,
+.ticker-track,
+.facts-card h2,
+.footer-col h2 {
+  letter-spacing: 0.08em;
+}
+
+.eyebrow {
+  font-size: 0.82rem;
+}
+
+body {
+  letter-spacing: -0.006em;
 }

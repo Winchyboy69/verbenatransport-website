@@ -23,7 +23,7 @@ Plain HTML, CSS, and vanilla JavaScript — no frameworks, no build step. Hosted
 | `service-areas/` | Regions and municipalities served |
 | `404.html` | Custom not-found page (served automatically by Netlify) |
 | `netlify.toml` | Redirects `*.netlify.app` to the real domain; cache + security headers |
-| `style.css` | All styling (Space Grotesk / Inter type, orange `#F97316` + navy `#1E3A5F` palette) |
+| `style.css` | All styling (Apple system font stack: San Francisco on Apple devices, Inter elsewhere; orange `#F97316` + navy `#1E3A5F` palette) |
 | `main.js` | Header scroll state, mobile menu, scroll-reveal animations, form submit |
 | `favicon.png` / `apple-touch-icon.png` | Petal logo mark |
 | `assets/` | Logo and photos. Each photo exists as `.avif`, `.webp` and `.jpg` in two widths, served via `<picture>` |
